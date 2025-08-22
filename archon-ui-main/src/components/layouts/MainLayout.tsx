@@ -7,6 +7,7 @@ import { useToast } from '../../contexts/ToastContext';
 import { credentialsService } from '../../services/credentialsService';
 import { isLmConfigured } from '../../utils/onboarding';
 import { BackendStartupError } from '../BackendStartupError';
+import { getApiUrl } from '../../config/api';
 /**
  * Props for the MainLayout component
  */
@@ -45,7 +46,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         const timeoutId = setTimeout(() => controller.abort(), 5000);
         
         // Check if backend is responding with a simple health check
-        const response = await fetch(`${credentialsService['baseUrl']}/health`, {
+        const response = await fetch(`${getApiUrl()}/health`, {
           method: 'GET',
           signal: controller.signal
         });
