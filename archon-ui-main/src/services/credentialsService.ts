@@ -331,15 +331,15 @@ class CredentialsService {
         const key = cred.key as keyof CodeExtractionSettings;
         if (typeof settings[key] === "number") {
           if (key === "MAX_PROSE_RATIO") {
-            settings[key] = parseFloat(cred.value || "0.15");
+            (settings as any)[key] = parseFloat(cred.value || "0.15");
           } else {
-            settings[key] = parseInt(
-              cred.value || settings[key].toString(),
+            (settings as any)[key] = parseInt(
+              cred.value || (settings as any)[key].toString(),
               10,
             );
           }
         } else if (typeof settings[key] === "boolean") {
-          settings[key] = cred.value === "true";
+          (settings as any)[key] = cred.value === "true";
         }
       }
     });
