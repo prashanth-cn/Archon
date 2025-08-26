@@ -6,6 +6,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { credentialsService } from '../../services/credentialsService';
 import { useToast } from '../../contexts/ToastContext';
 import { serverHealthService } from '../../services/serverHealthService';
+import { getApiUrl } from '../../config/api';
 
 export const FeaturesSection = () => {
   const {

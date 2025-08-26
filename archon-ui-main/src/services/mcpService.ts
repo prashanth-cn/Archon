@@ -164,7 +164,7 @@ class MCPService {
       // Return default config if endpoint doesn't exist yet
       return {
         transport: 'sse',
-        host: 'localhost',
+        host: window.location.hostname,
         port: 8051
       };
     }

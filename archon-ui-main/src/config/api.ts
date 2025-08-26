@@ -9,7 +9,16 @@
 export function getApiUrl(): string {
   // Check if VITE_API_URL is provided (set by docker-compose)
   if (import.meta.env.VITE_API_URL) {
-    return import.meta.env.VITE_API_URL;
+    // If VITE_API_URL contains host.docker.internal, replace it with the actual host IP
+    // This is needed because host.docker.internal only works from inside containers
+    let apiUrl = import.meta.env.VITE_API_URL;
+    if (apiUrl.includes('host.docker.internal')) {
+      const protocol = window.location.protocol;
+      const host = window.location.hostname;
+      const port = import.meta.env.ARCHON_SERVER_PORT || '8181';
+      apiUrl = `${protocol}//${host}:${port}`;
+    }
+    return apiUrl;
   }
 
   // For relative URLs in production (goes through proxy)
@@ -20,6 +29,7 @@ export function getApiUrl(): string {
   // For development, construct from window location
   const protocol = window.location.protocol;
   const host = window.location.hostname;
+  
   // Use configured port or default to 8181
   const port = import.meta.env.VITE_ARCHON_SERVER_PORT || '8181';
   

@@ -47,6 +47,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         
         // Check if backend is responding with a simple health check
         const response = await fetch(`/api/health`, {
+        const response = await fetch(`${getApiUrl()}/health`, {
           method: 'GET',
           signal: controller.signal
         });
