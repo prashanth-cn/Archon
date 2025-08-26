@@ -25,8 +25,11 @@ class ServerHealthService {
       // Load disconnect screen settings from API
       const enabledRes = await credentialsService.getCredential('DISCONNECT_SCREEN_ENABLED').catch(() => ({ value: 'true' }));
       this.disconnectScreenEnabled = enabledRes.value === 'true';
+      console.log('🏥 [Health] Disconnect screen enabled:', this.disconnectScreenEnabled);
     } catch (error) {
       // Failed to load disconnect screen settings
+      console.log('🏥 [Health] Failed to load disconnect screen settings, defaulting to enabled');
+      this.disconnectScreenEnabled = true;
     }
   }
 

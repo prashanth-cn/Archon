@@ -46,6 +46,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         const timeoutId = setTimeout(() => controller.abort(), 5000);
         
         // Check if backend is responding with a simple health check
+        const response = await fetch(`/api/health`, {
         const response = await fetch(`${getApiUrl()}/health`, {
           method: 'GET',
           signal: controller.signal
@@ -57,14 +58,14 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
           const healthData = await response.json();
           console.log('📋 Backend health check:', healthData);
           
-          // Check if backend is truly ready (not just started)
-          if (healthData.ready === true) {
-            console.log('✅ Backend is fully initialized');
+          // Check if backend is healthy (status: healthy, online, or initializing)
+          if (healthData.status === 'healthy' || healthData.status === 'online' || healthData.status === 'initializing') {
+            console.log('✅ Backend is healthy and ready');
             setBackendReady(true);
             setBackendStartupFailed(false);
           } else {
             // Backend is starting up but not ready yet
-            console.log(`🔄 Backend initializing... (attempt ${retryCount + 1}/${maxRetries}):`, healthData.message || 'Loading credentials...');
+            console.log(`🔄 Backend initializing... (attempt ${retryCount + 1}/${maxRetries}):`, healthData.status || 'Loading...');
             
             // Retry with shorter interval during initialization
             if (retryCount < maxRetries) {

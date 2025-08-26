@@ -40,7 +40,7 @@ export const FeaturesSection = () => {
       const [logfireResponse, projectsResponse, projectsHealthResponse, disconnectScreenRes] = await Promise.all([
         credentialsService.getCredential('LOGFIRE_ENABLED').catch(() => ({ value: undefined })),
         credentialsService.getCredential('PROJECTS_ENABLED').catch(() => ({ value: undefined })),
-        fetch(`${getApiUrl()}/api/projects/health`).catch(() => null),
+        fetch(`api/projects/health`).catch(() => null),
         credentialsService.getCredential('DISCONNECT_SCREEN_ENABLED').catch(() => ({ value: 'true' }))
       ]);
       
@@ -59,7 +59,7 @@ export const FeaturesSection = () => {
         response: projectsHealthResponse,
         ok: projectsHealthResponse?.ok,
         status: projectsHealthResponse?.status,
-        url: `${getApiUrl()}/api/projects/health`
+        url: `api/projects/health`
       });
       
       if (projectsHealthResponse && projectsHealthResponse.ok) {
@@ -180,7 +180,7 @@ export const FeaturesSection = () => {
       setLoading(true);
       setDisconnectScreenEnabled(checked);
 
-      await serverHealthService.updateSettings(checked);
+      await serverHealthService.updateSettings({ enabled: checked });
 
       showToast(
         checked ? 'Disconnect Screen Enabled' : 'Disconnect Screen Disabled', 
